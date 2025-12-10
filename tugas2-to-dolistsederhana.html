@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tugas 2 – To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #todo-container {
+      border: 1px solid #ccc;
+      padding: 16px;
+      width: 320px;
+      border-radius: 8px;
+    }
+    ul { padding-left: 20px; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+  <h2>To-Do List Sederhana</h2>
+
+  <div id="todo-container">
+    <!-- Input text -->
+    <input type="text" id="todo-input" placeholder="Tulis kegiatan..." />
+    <!-- Tombol Tambah & Hapus Terakhir -->
+    <button onclick="tambahTodo()">Tambah</button>
+    <button onclick="hapusTerakhir()">Hapus Terakhir</button>
+
+    <!-- Daftar to-do -->
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script>
+    function tambahTodo() {
+      const input = document.getElementById("todo-input");
+      const teks = input.value.trim();
+
+      if (teks !== "") {
+        // createElement()
+        const liBaru = document.createElement("li");
+        liBaru.textContent = teks;
+
+        const daftar = document.getElementById("todo-list");
+        // appendChild()
+        daftar.appendChild(liBaru);
+
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function hapusTerakhir() {
+      const daftar = document.getElementById("todo-list");
+      const itemTerakhir = daftar.lastElementChild;
+
+      if (itemTerakhir) {
+        // removeChild()
+        daftar.removeChild(itemTerakhir);
+      }
+    }
+  </script>
+
+</body>
+</html>

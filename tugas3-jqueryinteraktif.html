@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>FAQ Interaktif</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+    }
+    .faq-item {
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+    .faq-question {
+      font-weight: bold;
+      padding: 5px;
+      transition: color 0.3s;
+    }
+    .faq-answer {
+      display: none;
+      padding-left: 15px;
+      color: #333;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>FAQ Interaktif</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">Apa itu jQuery?</div>
+    <div class="faq-answer">jQuery adalah library JavaScript yang memudahkan manipulasi DOM dan ajax.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Bagaimana cara menggunakan .click() di jQuery?</div>
+    <div class="faq-answer">Fungsi .click() berguna untuk menambahkan event klik pada elemen tertentu.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Apa fungsi .toggle() pada jQuery?</div>
+    <div class="faq-answer">.toggle() digunakan untuk menampilkan atau menyembunyikan elemen secara bergantian.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Bagaimana cara mengganti warna teks saat hover?</div>
+    <div class="faq-answer">Kamu bisa menggunakan event .hover() di jQuery untuk handle perubahan warna saat mouse masuk dan keluar.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Apakah jQuery masih relevan digunakan?</div>
+    <div class="faq-answer">Meskipun JavaScript modern berkembang, jQuery masih sering digunakan untuk kemudahan dan kompatibilitas.</div>
+  </div>
+
+<script>
+  $(document).ready(function () {
+    $(".faq-question").click(function () {
+      // toggle jawaban di bawah pertanyaan yang diklik
+      $(this).next(".faq-answer").toggle();
+    });
+
+    $(".faq-question").hover(
+      function () {
+        // saat mouse masuk, ubah warna menjadi biru
+        $(this).css("color", "blue");
+      },
+      function () {
+        // saat mouse keluar, kembalikan warna ke default
+        $(this).css("color", "");
+      }
+    );
+  });
+</script>
+</body>
+</html>
